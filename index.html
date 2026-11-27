@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sopa de Letras – Transmissão de Dados</title>
+<link rel="stylesheet" href="css/style.css">
+</head><body><div class="w">
+<header>
+<div class="curso">Curso Profissional de Técnico de Eletrónica, Automação e Computadores</div>
+<h1>🔎 Sopa de Letras: Transmissão de Dados</h1>
+<svg class="wave" viewBox="0 0 150 28" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M2 14 Q 14 -2 26 14 T 50 14 T 74 14 T 98 14 T 122 14 T 148 14"/></svg>
+<div class="meta">
+<div><b>Disciplina:</b> Redes – Comunicação de dados</div>
+<div><b>Módulo:</b> UFCD 6127</div>
+<div><b>Tema:</b> Características Físicas e Tipos de Transmissão de Dados</div>
+<div><b>Turma:</b> <input placeholder="Turma"></div>
+<div><b>Grupo:</b> <span id="grp">—</span></div>
+</div>
+</header>
+
+<section id="setup" class="card">
+<h2>👥 Quantos jogadores?</h2>
+<div class="row" id="nbs"></div>
+<div id="ni"></div>
+<h2>🎮 Modo de jogo</h2>
+<div class="row" id="modes"></div>
+<p class="n" id="mdesc"></p>
+<div class="cfg">
+<label>Tempo por vez (segundos)<input type="number" step="any" id="c_time"></label>
+<label>Tempo extra por palavra (s)<input type="number" step="any" id="c_bonus"></label>
+<label>Pontos por palavra<input type="number" step="any" id="c_ppw"></label>
+<label>Custo de cada dica (pts)<input type="number" step="any" id="c_hint"></label>
+<label>Penalização por letra errada (pts)<input type="number" step="any" id="c_pen"></label>
+<label>N.º de termos a esconder (0 = automático, máx. 29)<input type="number" id="c_cnt"></label>
+</div>
+<label class="chk"><input type="checkbox" id="c_sl"> Limitar o tempo também a jogar sozinho</label>
+<label class="chk"><input type="checkbox" id="o_fast"> ⚡ Escolha rápida: basta tocar nas duas primeiras letras e o termo todo é marcado</label>
+<label class="chk"><input type="checkbox" id="o_mus" checked> 🎵 Música de fundo</label>
+<p class="n" id="info"></p>
+<p class="n">Cada jogador joga à vez. Cada termo encontrado dá pontos e tempo extra. Há sempre uma palavra secreta, sem pista. Os termos podem cruzar-se e partilhar letras, mas dois termos na mesma direção (horizontal, vertical ou diagonal) nunca ficam colados.</p>
+<button class="b" id="go">▶ Começar</button>
+</section>
+
+<section id="game" hidden>
+<div class="card">
+<div id="sb"></div>
+<div class="st"><span><span id="tl">⏱</span> <b id="tm">0:00</b></span><span>Encontradas: <b id="ct">0</b>/<span id="tot"></span></span><span id="mo" class="n"></span></div>
+<div class="btns"><button class="b" id="hn">💡 Dica</button><button class="b" id="ps">⏭ Passar à frente</button><button class="s" id="mu" title="Efeitos sonoros">🔊</button><button class="s" id="mm" title="Música">🎵</button><button class="s" id="so">Terminar</button><button class="s" id="nw">Novo jogo</button></div>
+</div>
+<div class="main">
+<div class="card"><div id="g"></div><div id="msg"></div></div>
+<div class="card"><b>Descobre o termo e encontra-o na grelha</b>
+<p class="n" id="how"></p>
+<ol id="cl"></ol></div>
+</div>
+<div id="res"></div>
+</section>
+<footer><div class="lg w1"><img src="assets/logo-poch.jpg" alt="PESSOAS 2030, Portugal 2030 e Cofinanciado pela União Europeia"></div><div class="lg w2"><img src="assets/logo-aert3.jpg" alt="aert3"></div></footer>
+</div>
+<div id="toast"></div>
+<script src="js/audio.js"></script>
+<script src="js/app.js"></script>
+</body></html>
